@@ -19,7 +19,7 @@
     "cli.js"
   ],
   "engines": {
-    "node": ">=18"
+    "node": "v26.13.1"
   },
   "scripts": {
     "test": "node --test"
