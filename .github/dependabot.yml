@@ -1,0 +1,51 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - "/"
+    schedule:
+      interval: cron
+      cronjob: "17 9 1,15 * *"
+    cooldown:
+      default-days: 14
+    groups:
+      github-actions-patch:
+        update-types:
+          - patch
+  - package-ecosystem: npm
+    directories:
+      - "/"
+      - "/packages/npm"
+    schedule:
+      interval: cron
+      cronjob: "17 9 1,15 * *"
+    cooldown:
+      default-days: 14
+    groups:
+      npm-patch:
+        update-types:
+          - patch
+  - package-ecosystem: pip
+    directories:
+      - "/packages/python"
+    schedule:
+      interval: cron
+      cronjob: "17 9 1,15 * *"
+    cooldown:
+      default-days: 14
+    groups:
+      pip-patch:
+        update-types:
+          - patch
+  - package-ecosystem: cargo
+    directories:
+      - "/packages/rust"
+    schedule:
+      interval: cron
+      cronjob: "17 9 1,15 * *"
+    cooldown:
+      default-days: 14
+    groups:
+      cargo-patch:
+        update-types:
+          - patch
